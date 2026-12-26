@@ -1,0 +1,63 @@
+/* app/globals.css */
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Havola orqali o'tilganda sarlavha tepadagi menyu ostida qolmasin */
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-base font-mono text-ink antialiased;
+    /* JetBrains Mono "->" kabi belgilarni birlashtiradi; dars matnida bu chalg'itadi */
+    font-variant-ligatures: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Klaviatura bilan tanlangan har bir element atrofida siyan halqa */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-info;
+  }
+  ::selection {
+    @apply bg-neon;
+    color: theme(colors.base);
+  }
+}
+
+@layer components {
+  /* Dizayn tizimining asosiy yuzasi: qora fon, ingichka yashil chegara, yengil glow */
+  .card {
+    @apply rounded-md border border-neon/25 bg-panel shadow-glow;
+  }
+  .btn-primary {
+    @apply inline-block rounded-md bg-neon px-5 py-3 font-bold transition-shadow hover:shadow-glow-strong;
+    /* "text-base" Tailwind'da shrift o'lchami, shuning uchun rang shu yerda beriladi */
+    color: theme(colors.base);
+  }
+  .btn-secondary {
+    @apply inline-block rounded-md border border-neon/50 px-5 py-3 text-neon transition-colors hover:border-neon hover:bg-neon/10;
+  }
+  .link {
+    @apply text-info underline decoration-info/40 underline-offset-4 hover:decoration-info;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

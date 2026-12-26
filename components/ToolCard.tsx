@@ -1,5 +1,5 @@
 // components/ToolCard.tsx
-// Vosita kartasi: bosh sahifadan /vositalar dagi kerakli vositaga olib boradi.
+// Kalkulyator kartasi: bosh sahifadan /vositalar dagi kerakli kalkulyatorga olib boradi.
 import Link from "next/link";
 import type { Tool } from "@/lib/site";
 

@@ -1,7 +1,7 @@
 <!-- README.md -->
 # Pentest Toolkit
 
-Tarmoq xavfsizligi asoslarini o‘zbek tilida o‘rgatadigan statik sayt. Hech narsani skan qilmaydi: terminal natijalari oldindan yozilgan namunalar, vositalar esa faqat brauzerda ishlaydi.
+Tarmoq xavfsizligi asoslarini o‘zbek tilida o‘rgatadigan statik sayt. Hech narsani skan qilmaydi: terminal natijalari oldindan yozilgan namunalar, kalkulyatorlar esa faqat brauzerda ishlaydi.
 
 ## Ishga tushirish
 
@@ -27,4 +27,4 @@ Loyihani GitHub’ga yuklang va Vercel’da import qiling. Next.js avtomatik ani
 - `lib/tools.ts`: toollar katalogi
 - `lib/explain.ts`: o‘rnatish buyruqlarining izohlari
 - `components/LessonDiagram.tsx`: darslarning SVG sxemalari
-- `lib/hash.ts`, `lib/md5.ts`, `lib/encoders.ts`: vositalar mantig‘i
+- `lib/hash.ts`, `lib/md5.ts`, `lib/encoders.ts`: kalkulyatorlar mantig‘i

@@ -6,14 +6,14 @@ import { HashTool } from "@/components/HashTool";
 import { PageIntro } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Vositalar",
+  title: "Kalkulyatorlar",
   description: "Brauzerda ishlaydigan hash kalkulyatori va Base64, URL, Hex encoder.",
 };
 
 export default function ToolsPage() {
   return (
     <div className="mx-auto max-w-4xl px-5">
-      <PageIntro title="Vositalar">
+      <PageIntro title="Kalkulyatorlar">
         Natija yozishingiz bilan yangilanadi. Hamma hisob-kitob brauzeringizda bajariladi,
         matn hech qayerga yuborilmaydi.
       </PageIntro>

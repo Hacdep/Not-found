@@ -1,5 +1,5 @@
 // app/page.tsx
-// Bosh sahifa: hero, nimani o'rganasiz, darslar va vositalar.
+// Bosh sahifa: hero, nimani o'rganasiz, darslar va kalkulyatorlar.
 import Link from "next/link";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { LessonCard } from "@/components/LessonCard";
@@ -37,14 +37,14 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-[52ch] leading-relaxed">
               Tarmoq xavfsizligi asoslari o‘zbek tilida: 6 ta qisqa dars, sxemalar va
-              brauzerning o‘zida ishlaydigan vositalar. Oldindan bilim talab qilinmaydi.
+              brauzerning o‘zida ishlaydigan kalkulyatorlar. Oldindan bilim talab qilinmaydi.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href={`/darslar/${lessons[0].slug}`} className="btn-primary">
                 Birinchi darsni boshlash
               </Link>
               <Link href="/vositalar" className="btn-secondary">
-                Vositalarni ochish
+                Kalkulyatorlarni ochish
               </Link>
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold">Vositalar</h2>
+          <h2 className="text-2xl font-bold">Kalkulyatorlar</h2>
           <p className="mt-3 leading-relaxed text-muted">
             Yozgan matningiz brauzerdan tashqariga chiqmaydi.
           </p>

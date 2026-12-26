@@ -30,7 +30,7 @@ export type Lesson = {
   defense: string[];
   /** MISOL */
   example: { intro: string; lines: TerminalLine[]; explanation: string[] };
-  /** Darsga mos vosita, bo'lsa */
+  /** Darsga mos kalkulyator, bo'lsa */
   tool?: { href: string; label: string };
 };
 

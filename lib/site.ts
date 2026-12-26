@@ -1,10 +1,10 @@
 // lib/site.ts
-// Bir nechta sahifada ishlatiladigan havolalar: navigatsiya va vositalar.
+// Bir nechta sahifada ishlatiladigan havolalar: navigatsiya va kalkulyatorlar.
 
 export const navLinks = [
   { href: "/darslar", label: "Darslar" },
   { href: "/toollar", label: "Toollar" },
-  { href: "/vositalar", label: "Vositalar" },
+  { href: "/vositalar", label: "Kalkulyatorlar" },
   { href: "/amaliyot", label: "Amaliyot" },
 ];
 

@@ -18,7 +18,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: { default: "Pentest Toolkit", template: "%s | Pentest Toolkit" },
   description:
-    "Tarmoq xavfsizligi asoslari o‘zbek tilida: darslar, sxemalar va brauzerda ishlaydigan vositalar.",
+    "Tarmoq xavfsizligi asoslari o‘zbek tilida: darslar, sxemalar va brauzerda ishlaydigan kalkulyatorlar.",
 };
 
 export const viewport: Viewport = { themeColor: colors.base };

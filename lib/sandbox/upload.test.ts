@@ -77,6 +77,10 @@ test("rad etilgan yuklash ulanishni uzmaydi va tutilmagan xato qoldirmaydi", { t
   const uncaught = t.mock.fn();
   process.on("uncaughtExceptionMonitor", uncaught);
   t.after(() => process.off("uncaughtExceptionMonitor", uncaught));
+  // Serverda jarayonni ochiq ulanish tirik saqlaydi, bu yerda uning o'rnida taymer turadi.
+  // Usiz Node 22 vaqt chegarasini kutmasdan testni to'xtatadi.
+  const connection = setInterval(() => {}, 1000);
+  t.after(() => clearInterval(connection));
 
   for (const [firstBytes, code] of [["oddiy matn", "file_type"], [PCAP, "upload_timeout"]]) {
     // Next.js so'rov tanasini Node oqimidan yasaydi, shuning uchun bu yerda ham shunday

@@ -24,5 +24,7 @@ Loyihani GitHub’ga yuklang va Vercel’da import qiling. Next.js avtomatik ani
 
 - `tailwind.config.ts`: ranglar, shrift, glow
 - `lib/lessons.ts`: darslar matni
+- `lib/tools.ts`: toollar katalogi
+- `lib/explain.ts`: o‘rnatish buyruqlarining izohlari
 - `components/LessonDiagram.tsx`: darslarning SVG sxemalari
 - `lib/hash.ts`, `lib/md5.ts`, `lib/encoders.ts`: vositalar mantig‘i

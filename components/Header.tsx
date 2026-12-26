@@ -16,7 +16,7 @@ export function Header() {
           <span aria-hidden="true">&gt;_ </span>Pentest Toolkit
         </Link>
         <nav aria-label="Asosiy menyu" className="w-full sm:w-auto">
-          <ul className="flex justify-between text-sm sm:gap-7">
+          <ul className="flex justify-between text-xs min-[350px]:text-sm sm:gap-7">
             {navLinks.map(({ href, label }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (

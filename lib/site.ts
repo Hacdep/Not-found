@@ -3,6 +3,7 @@
 
 export const navLinks = [
   { href: "/darslar", label: "Darslar" },
+  { href: "/toollar", label: "Toollar" },
   { href: "/vositalar", label: "Vositalar" },
   { href: "/amaliyot", label: "Amaliyot" },
 ];

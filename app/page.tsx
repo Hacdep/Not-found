@@ -36,7 +36,7 @@ export default function HomePage() {
               Hujumni tushunsangiz, himoyani qura olasiz
             </h1>
             <p className="mt-6 max-w-[52ch] leading-relaxed">
-              Tarmoq xavfsizligi asoslari o‘zbek tilida: 6 ta qisqa dars, sxemalar va
+              Tarmoq xavfsizligi asoslari o‘zbek tilida: 8 ta qisqa dars, sxemalar va
               brauzerning o‘zida ishlaydigan kalkulyatorlar. Oldindan bilim talab qilinmaydi.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">

@@ -1,7 +1,10 @@
 <!-- README.md -->
 # Pentest Toolkit
 
-Tarmoq xavfsizligi asoslarini o‘zbek tilida o‘rgatadigan statik sayt. Hech narsani skan qilmaydi: terminal natijalari oldindan yozilgan namunalar, kalkulyatorlar esa faqat brauzerda ishlaydi. Ixtiyoriy sandbox ham tarmoqqa ulanmaydi, u faqat o‘quvchi yuklagan faylni o‘qiydi.
+Tarmoq xavfsizligi asoslarini o‘zbek tilida o‘rgatadigan statik sayt. Begona tizimlarni skan qilmaydi: terminal natijalari oldindan yozilgan namunalar. Ixtiyoriy sandbox ham tarmoqqa ulanmaydi, u faqat o‘quvchi yuklagan faylni o‘qiydi.
+
+- **Kalkulyatorlar** faqat brauzerda ishlaydi. Sertifikat, token, fayl, xat va log hech qayerga yuborilmaydi.
+- **Domen sahifasi (Lookalike)** bundan mustasno. O‘xshash domenlar ro‘yxatini server tuzadi va foydalanuvchi so‘rasa, ularning DNS A yozuvini tekshiradi. Bu domenlarga HTTP so‘rov yuborilmaydi, portlari ham tekshirilmaydi.
 
 ## Ishga tushirish
 
@@ -16,9 +19,13 @@ npm start          # tayyor saytni ochish
 
 Node.js 22.18 yoki undan yangi versiya kerak (testlar TypeScript’ni to‘g‘ridan-to‘g‘ri ishga tushiradi).
 
+GitHub’da har bir push va pull request’da test, typecheck va build o‘zi ishlaydi (`.github/workflows/ci.yml`).
+
 ## Vercel’ga joylash
 
-Loyihani GitHub’ga yuklang va Vercel’da import qiling. Next.js avtomatik aniqlanadi, qo‘shimcha sozlama kerak emas.
+Loyihani GitHub’ga yuklang va Vercel’da import qiling. Next.js avtomatik aniqlanadi.
+
+Bitta sozlama kerak: `NEXT_PUBLIC_SITE_URL` ga saytning to‘liq manzilini yozing, masalan `https://example.uz`. `robots.txt` va `sitemap.xml` shu manzildan foydalanadi, berilmasa ularda `http://localhost:3000` chiqadi.
 
 Vercel’da konteyner ishlamaydi, shuning uchun u yerda sandbox bo‘limi ko‘rinmaydi.
 
@@ -47,9 +54,18 @@ Internetga ochishdan oldin:
 ## Nima qayerda
 
 - `tailwind.config.ts`: ranglar, shrift, glow
-- `lib/lessons.ts`: darslar matni
+- `next.config.ts`: xavfsizlik sarlavhalari (CSP va boshqalar)
+- `lib/lessons.ts`: darslar matni, tartibi `lib/lessonSlugs.ts` da
+- `lib/quizzes.ts`, `lib/progress.ts`: dars testlari va o‘qilgan darslar
+- `lib/cheatsheet.ts`: Qo‘llanma jadvallari
 - `lib/tools.ts`: toollar katalogi
 - `lib/explain.ts`: o‘rnatish buyruqlarining izohlari
 - `lib/sandbox/`: fayl yuklash, navbat va konteyner; chegaralar `config.ts` da
 - `components/LessonDiagram.tsx`: darslarning SVG sxemalari
-- `lib/hash.ts`, `lib/md5.ts`, `lib/encoders.ts`: kalkulyatorlar mantig‘i
+- `lib/hash.ts`, `lib/md5.ts`, `lib/encoders.ts`, `lib/subnet.ts`, `lib/cert.ts`, `lib/jwt.ts`, `lib/cvss.ts`: kalkulyatorlar mantig‘i
+- `lib/password.ts`, `lib/wordlist.ts`: parol entropiyasi va parol iborasi
+- `lib/sha256.ts`, `lib/filehash.ts`: katta faylni bo‘laklab hash qilish
+- `lib/mailheaders.ts`, `lib/logs.ts`: xat sarlavhalari va access log tahlili
+- `lib/lookalike.ts`, `app/api/lookalike/`: o‘xshash domenlar va DNS A tekshiruvi
+- `lib/tsharkPresets.ts`: tayyor tshark filtrlari
+- `lib/pcap.ts`, `scripts/make-sample-pcap.mjs`: `public/samples/namuna.pcap` faylini yaratadi

@@ -9,6 +9,7 @@ import { OsTabs } from "@/components/OsTabs";
 import { SandboxRunner } from "@/components/SandboxRunner";
 import { Terminal } from "@/components/Terminal";
 import { ToolIcon } from "@/components/ToolIcon";
+import { TsharkPresets } from "@/components/TsharkPresets";
 import { explainCommand } from "@/lib/explain";
 import { isSandboxEnabled } from "@/lib/sandbox/config";
 import { type SecurityTool, getCategory, getSecurityTool, securityTools } from "@/lib/tools";
@@ -187,6 +188,7 @@ export default async function SecurityToolPage({ params }: Props) {
             )}
             <h3 className="pt-2 text-lg font-bold">Natijani o‘qiymiz</h3>
             <Bullets items={firstStep.explanation} />
+            {tool.slug === "wireshark" && <TsharkPresets />}
           </Section>
 
           {sandbox && (

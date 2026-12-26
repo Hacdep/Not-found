@@ -1,16 +1,9 @@
 // lib/lessons.ts
-// 6 ta darsning to'liq matni. Yangi dars qo'shish uchun shu massivga yozuv
-// va components/LessonDiagram.tsx ga sxema qo'shiladi.
+// Darslarning to‘liq matni. Yangi dars uchun: lib/lessonSlugs.ts ga nom, shu massivga yozuv,
+// components/LessonDiagram.tsx ga sxema va lib/quizzes.ts ga savollar qo‘shiladi.
+import type { LessonSlug } from "./lessonSlugs.ts";
 
-export const LESSON_SLUGS = [
-  "tarmoq-skaneri",
-  "port-skan",
-  "http-sorovlar",
-  "enumeration",
-  "hashing",
-  "encoding",
-] as const;
-export type LessonSlug = (typeof LESSON_SLUGS)[number];
+export { LESSON_SLUGS, type LessonSlug } from "./lessonSlugs.ts";
 
 /** Terminal oynasidagi bitta qator: buyruq yoki uning natijasi. */
 export type TerminalLine = { kind: "cmd" | "out"; text: string };
@@ -89,6 +82,7 @@ export const lessons: Lesson[] = [
         "2 hosts up: 256 ta manzildan faqat ikkitasi javob berdi.",
       ],
     },
+    tool: { href: "/vositalar#subnet", label: "Subnet kalkulyatorini ochish" },
   },
   {
     slug: "port-skan",
@@ -147,6 +141,71 @@ export const lessons: Lesson[] = [
     },
   },
   {
+    slug: "dns",
+    title: "DNS",
+    summary: "Domen nomi IP manzilga qanday aylanishi va bu yo‘lni kim egallashi mumkinligi.",
+    what: [
+      "DNS (Domain Name System) domen nomini IP manzilga aylantiradi. Odam yandex.com degan nomni eslab qoladi, kompyuter esa 77.88.44.242 kabi manzilga ulanadi. DNS shu ikkalasini bog‘lagani uchun uni internetning telefon kitobi deyishadi.",
+      "Bu kitob bitta joyda turmaydi, u pog‘onalarga bo‘lingan. Tepada root serverlar, ularning ostida .com yoki .uz kabi zonalar (TLD), eng pastda domenning o‘z serveri, ya’ni autoritativ server turadi. Kitobdagi yozuvlar (record) turlicha: A — IPv4 manzil, AAAA — IPv6 manzil, CNAME — boshqa nomga havola, MX — pochta serveri, TXT — erkin matn, NS — domenga javob beradigan serverlar.",
+    ],
+    how: [
+      {
+        title: "Avval kesh tekshiriladi",
+        text: "Brauzer va operatsion tizim bu nomni yaqinda so‘ragan bo‘lsa, javob xotirada (cache) turadi. Unda so‘rov kompyuterdan tashqariga chiqmaydi.",
+      },
+      {
+        title: "So‘rov resolverga boradi",
+        text: "Resolver javobni siz uchun qidirib topadigan server. Uni odatda provayder beradi, 1.1.1.1 yoki 8.8.8.8 kabi ochiq xizmatni tanlash ham mumkin.",
+      },
+      {
+        title: "Resolver root serverdan so‘raydi",
+        text: "Root server IP manzilni bilmaydi, lekin .com zonasiga qaysi serverlar javob berishini aytadi.",
+      },
+      {
+        title: "Keyin TLD serverdan so‘raydi",
+        text: ".com serveri yandex.com domeni qaysi autoritativ serverlarda turganini ko‘rsatadi.",
+      },
+      {
+        title: "Autoritativ server aniq javob beradi",
+        text: "Domen egasi yozuvlarni aynan shu serverda saqlaydi, shuning uchun oxirgi so‘z uniki: “yandex.com manzili 77.88.44.242”.",
+      },
+      {
+        title: "Javob qaytadi va keshlanadi",
+        text: "Har bir javobda TTL bor: uni necha soniya xotirada saqlash mumkinligi. Shu vaqt tugaguncha resolver xuddi shu savolni qayta bermaydi.",
+      },
+    ],
+    diagramCaption:
+      "Brauzer nomni resolverga beradi. Resolver navbat bilan root, .com va autoritativ serverdan so‘raydi, topilgan IP manzilni brauzerga qaytaradi.",
+    why: [
+      "Foydalanuvchi qaysi serverga tushishini DNS hal qiladi. Javobni soxtalashtirgan (DNS spoofing) yoki domen sozlamasini egallagan (DNS hijacking) odam manzilni to‘g‘ri yozgan foydalanuvchini ham o‘z serveriga olib boradi. Eng og‘iri domen sotib olingan joydagi (registrar) akkauntning o‘g‘irlanishi: sayt ham, pochta ham birdaniga begona qo‘lga o‘tadi.",
+      "DNS yozuvlari ochiq, ularni istagan odam so‘rab ko‘ra oladi. Pentest boshida shu yo‘l bilan test, dev yoki vpn kabi subdomenlar topiladi. Ular orasida unutilgan, yangilanmagan serverlar ko‘p uchraydi.",
+    ],
+    defense: [
+      "Registrar akkauntida ikki bosqichli kirishni (2FA) va transfer lock’ni yoqing, shunda parol o‘g‘irlansa ham, domenni olib ketib bo‘lmaydi.",
+      "DNSSEC’ni yoqing: javoblarga raqamli imzo qo‘yiladi va soxta javob rad etiladi.",
+      "CAA yozuvida domeningizga qaysi sertifikat markazi (CA) sertifikat bera olishini ko‘rsating.",
+      "Sertifikat monitoringini yoqing: domeningiz yoki unga o‘xshash nom uchun yangi sertifikat chiqsa, darhol xabar olasiz.",
+    ],
+    example: {
+      intro:
+        "dig dasturi DNS serverga so‘rov yuboradi. +short parametri tafsilotlarni tashlab, faqat javobning o‘zini chiqaradi.",
+      lines: [
+        { kind: "cmd", text: "dig yandex.com A +short" },
+        { kind: "out", text: "77.88.44.242" },
+        { kind: "out", text: "5.255.255.242" },
+        { kind: "cmd", text: "dig yandex.com MX +short" },
+        { kind: "out", text: "10 mx.yandex.net." },
+      ],
+      explanation: [
+        "A: domenning IP manzili. Ikkita qator chiqdi, demak sayt ikkita manzilda javob beradi.",
+        "MX: domenning pochta serveri. Oldidagi 10 navbatni bildiradi: server bir nechta bo‘lsa, soni kichigi birinchi sinaladi.",
+        "mx.yandex.net. oxiridagi nuqta xato emas, u nom to‘liq yozilganini bildiradi.",
+        "Javob TTL bilan keshlanadi. Shuning uchun yozuv o‘zgartirilgandan keyin ham eski manzil bir muddat ko‘rinib turishi mumkin.",
+      ],
+    },
+    tool: { href: "/lookalike", label: "Lookalike domenlarni tekshirish" },
+  },
+  {
     slug: "http-sorovlar",
     title: "HTTP so‘rovlar",
     summary: "Brauzer va server o‘zaro qanday gaplashishi.",
@@ -202,6 +261,71 @@ export const lessons: Lesson[] = [
       ],
     },
     tool: { href: "/vositalar#encoder", label: "URL encoder’ni ochish" },
+  },
+  {
+    slug: "tls",
+    title: "TLS va HTTPS",
+    summary: "Brauzer bilan sayt orasidagi aloqa qanday shifrlanadi va qulf belgisi nimani anglatadi.",
+    what: [
+      "TLS (Transport Layer Security) ikki dastur orasidagi aloqani shifrlaydigan protokol. HTTPS esa TLS ichidan o‘tadigan oddiy HTTP: so‘rov va javob o‘sha-o‘sha, lekin yo‘ldagi odam ularni o‘qiy ham, o‘zgartira ham olmaydi.",
+      "Shifrlashdan oldin brauzer kim bilan gaplashayotganini bilishi kerak. Buning uchun server sertifikat ko‘rsatadi: unda domen nomi, ochiq kalit va amal qilish muddati yozilgan. Sertifikatni sertifikat markazi (Certificate Authority, CA) imzolaydi. Ishonchli CA’lar ro‘yxati brauzerda oldindan bor.",
+    ],
+    how: [
+      {
+        title: "Brauzer ClientHello yuboradi",
+        text: "Unda brauzer biladigan TLS versiyalari va shifrlash usullari yoziladi. Sayt nomi ham qo‘shiladi, bu SNI (Server Name Indication) deb ataladi.",
+      },
+      {
+        title: "Server ServerHello va sertifikat bilan javob beradi",
+        text: "Server ikkalasi ham biladigan usulni tanlaydi va o‘zini tanishtirish uchun sertifikatini yuboradi.",
+      },
+      {
+        title: "Brauzer sertifikatni tekshiradi",
+        text: "Uchta savolga javob qidiradi: uni ishonchli CA imzolaganmi, muddati o‘tmaganmi va manzildagi domen sertifikatning SAN ro‘yxatida bormi? Bittasi to‘g‘ri kelmasa, ogohlantirish chiqadi.",
+      },
+      {
+        title: "Umumiy kalit kelishiladi",
+        text: "ECDHE usulida tomonlar bir-biriga faqat ochiq qismni yuboradi va bir xil kalitni har biri o‘zida hisoblaydi. Kalitning o‘zi tarmoqdan o‘tmaydi. TLS 1.3 bu qismni birinchi xabarlarga qo‘shib yuboradi, shuning uchun tezroq ulanadi.",
+      },
+      {
+        title: "Shifrlangan kanal ochiladi",
+        text: "Shundan keyingi hamma HTTP so‘rov va javob shu kalit bilan shifrlanadi. Har bir yangi ulanish uchun kalit ham yangi bo‘ladi.",
+      },
+    ],
+    diagramCaption:
+      "Brauzer ClientHello yuboradi, server ServerHello va sertifikat bilan javob beradi. Kalit kelishilgandan keyin HTTP so‘rov va javob shifrlangan kanal ichida yuradi.",
+    why: [
+      "HTTP ochiq matnda yuradi. Kafedagi Wi-Fi’ga ulangan boshqa odam parolni o‘qib olishi yoki sahifaga o‘z kodini qo‘shib yuborishi mumkin. TLS uchta narsa beradi: maxfiylik (begona o‘qiy olmaydi), yaxlitlik (yo‘lda o‘zgargani darhol bilinadi) va serverning haqiqiyligi.",
+      "Qulf belgisi esa faqat shu domen bilan aloqa himoyalanganini bildiradi. U brendni isbotlamaydi: fishing sayt ham bepul sertifikat oladi va unda ham qulf turadi. Shuning uchun manzil qatoridagi domenni o‘zingiz o‘qib tekshiring.",
+    ],
+    defense: [
+      "HSTS sarlavhasini yoqing, shunda brauzer saytga HTTP orqali ulanmaydi.",
+      "Eskirgan TLS 1.0 va 1.1 ni o‘chiring, faqat 1.2 va 1.3 qolsin.",
+      "Sertifikatni muddati tugashidan oldin yangilang. Eng ishonchlisi avtomatik yangilash.",
+      "Sertifikat monitoringini yoqing: domeningizga siz so‘ramagan sertifikat chiqsa, darhol bilasiz.",
+      "Ichki tarmoqdagi xizmatlarda ham TLS ishlating: ichkariga kirgan begona trafikni o‘qiy olmasin.",
+    ],
+    example: {
+      intro: "Natija taxminiy ko‘rinishda, sanalar saytning hozirgi sertifikatiga bog‘liq.",
+      lines: [
+        {
+          kind: "cmd",
+          text: "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates",
+        },
+        { kind: "out", text: "subject=CN = example.com" },
+        { kind: "out", text: "issuer=C = US, O = DigiCert Inc, CN = DigiCert TLS RSA SHA256 2020 CA1" },
+        { kind: "out", text: "notBefore=Jan 15 00:00:00 2025 GMT" },
+        { kind: "out", text: "notAfter=Feb 16 23:59:59 2026 GMT" },
+      ],
+      explanation: [
+        "subject: sertifikat qaysi domenga berilgani. Domenlarning to‘liq ro‘yxati SAN maydonida turadi, brauzer aynan o‘sha ro‘yxatga qaraydi.",
+        "issuer: sertifikatni imzolagan CA, bu yerda DigiCert.",
+        "notBefore va notAfter: amal qilish muddati. U o‘tib ketsa, brauzer saytni ogohlantirish bilan to‘sadi.",
+        "-servername (SNI): bitta IP manzilda ko‘p sayt turganda server qaysi sertifikatni yuborishni shu nomdan biladi.",
+        "Qulf belgisi faqat CA zanjiriga ishonishga tayanadi. Sayt egasining niyatini hech kim tekshirmaydi.",
+      ],
+    },
+    tool: { href: "/vositalar#cert", label: "Sertifikat tahlilchisini ochish" },
   },
   {
     slug: "enumeration",

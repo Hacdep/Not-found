@@ -104,6 +104,34 @@ const PortDiagram = () => (
   </>
 );
 
+const DnsDiagram = () => (
+  <>
+    <Box x={4} y={4} w={104} label="Brauzer" />
+    <Box x={4} y={88} w={104} label="Resolver" />
+    <Arrow x1={36} y1={38} x2={36} y2={84} />
+    <Label x={30} y={66} anchor="end" size={12}>nom</Label>
+    <Arrow x1={76} y1={88} x2={76} y2={42} className="stroke-info" />
+    <Label x={82} y={66} anchor="start" className="fill-info" size={12}>IP</Label>
+    <Label x={56} y={140} className="fill-muted" size={12}>TTL tugaguncha</Label>
+    <Label x={56} y={156} className="fill-muted" size={12}>eslab qoladi</Label>
+    {/* Resolver serverlardan navbat bilan so‘raydi, ular bir-biriga murojaat qilmaydi */}
+    {[
+      { y: 4, name: "Root", reply: ".com serverini aytadi", step: { x: 146, y: 54 } },
+      { y: 88, name: ".com TLD", reply: "NS serverini aytadi", step: { x: 157, y: 98 } },
+      { y: 172, name: "Autoritativ server", reply: "77.88.44.242", step: { x: 146, y: 166 } },
+    ].map(({ y, name, reply, step }, index) => (
+      <g key={name}>
+        <Arrow x1={108} y1={105} x2={202} y2={y + 17} />
+        <Label {...step} className="fill-neon">{index + 1}</Label>
+        <Box x={206} y={y} w={150} label={name} />
+        <Label x={281} y={y + 50} className={index === 2 ? "fill-info" : "fill-muted"} size={12}>
+          {reply}
+        </Label>
+      </g>
+    ))}
+  </>
+);
+
 const HttpDiagram = () => (
   <>
     <Lifelines height={196} />
@@ -115,6 +143,28 @@ const HttpDiagram = () => (
     <Label x={180} y={148} className="fill-info">200 OK</Label>
     <Arrow x1={310} y1={158} x2={54} y2={158} className="stroke-info" />
     <Label x={180} y={176} className="fill-muted" size={12}>sarlavhalar, HTML sahifa</Label>
+  </>
+);
+
+const TlsDiagram = () => (
+  <>
+    <Lifelines height={270} />
+    <Box x={4} y={4} w={92} label="Brauzer" />
+    <Box x={264} y={4} w={92} label="Server" />
+    <Label x={180} y={68} className="fill-neon">ClientHello, SNI</Label>
+    <Arrow x1={50} y1={77} x2={306} y2={77} />
+    <Label x={180} y={106} className="fill-info">ServerHello, sertifikat</Label>
+    <Arrow x1={310} y1={115} x2={54} y2={115} className="stroke-info" />
+    {/* Kalit ikkala tomonda birga hosil bo‘ladi, shuning uchun strelka ikki tomonga qaragan */}
+    <Label x={180} y={144}>kalit almashinuvi</Label>
+    <Arrow x1={180} y1={153} x2={306} y2={153} className="stroke-ink" />
+    <Arrow x1={180} y1={153} x2={54} y2={153} className="stroke-ink" />
+    <rect x={26} y={172} width={308} height={98} rx={6} className="fill-neon/10 stroke-neon" strokeDasharray="5 4" />
+    <Label x={180} y={190} className="fill-muted" size={12}>shifrlangan kanal</Label>
+    <Label x={180} y={212} className="fill-neon">GET /</Label>
+    <Arrow x1={50} y1={220} x2={306} y2={220} />
+    <Label x={180} y={244} className="fill-info">200 OK</Label>
+    <Arrow x1={310} y1={252} x2={54} y2={252} className="stroke-info" />
   </>
 );
 
@@ -199,7 +249,9 @@ const EncodingDiagram = () => (
 const DIAGRAMS: Record<LessonSlug, { height: number; Content: () => ReactNode }> = {
   "tarmoq-skaneri": { height: 192, Content: NetworkDiagram },
   "port-skan": { height: 304, Content: PortDiagram },
+  dns: { height: 230, Content: DnsDiagram },
   "http-sorovlar": { height: 200, Content: HttpDiagram },
+  tls: { height: 274, Content: TlsDiagram },
   enumeration: { height: 266, Content: EnumerationDiagram },
   hashing: { height: 204, Content: HashDiagram },
   encoding: { height: 190, Content: EncodingDiagram },

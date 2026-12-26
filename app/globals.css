@@ -6,8 +6,12 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    /* Havola orqali o'tilganda sarlavha tepadagi menyu ostida qolmasin */
-    scroll-padding-top: 6rem;
+    /* Havola orqali o‘tilganda sarlavha tepadagi menyu ostida qolmasin.
+       Menyu telefonda uch qator (141px), planshetda ikki qator (95px) bo‘ladi */
+    scroll-padding-top: 10rem;
+    @media (width >= 40rem) {
+      scroll-padding-top: 7rem;
+    }
   }
   body {
     @apply bg-base font-mono text-ink antialiased;

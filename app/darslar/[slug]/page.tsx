@@ -1,13 +1,16 @@
 // app/darslar/[slug]/page.tsx
 // Dars sahifasi. Tuzilishi hamma darsda bir xil:
-// Nima u, Qanday ishlaydi, Nega muhim, Misol.
+// Nima u, Qanday ishlaydi, Nega muhim, Misol, Test.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { LessonDiagram } from "@/components/LessonDiagram";
+import { LessonDone } from "@/components/LessonDone";
+import { LessonQuiz } from "@/components/LessonQuiz";
 import { Terminal } from "@/components/Terminal";
 import { getLesson, lessons } from "@/lib/lessons";
+import { quizzes } from "@/lib/quizzes";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,6 +28,7 @@ const SECTIONS = [
   { id: "qanday-ishlaydi", title: "Qanday ishlaydi" },
   { id: "nega-muhim", title: "Nega muhim" },
   { id: "misol", title: "Misol" },
+  { id: "test", title: "Test" },
 ] as const;
 
 function Section({ index, children }: { index: number; children: ReactNode }) {
@@ -107,6 +111,12 @@ export default async function LessonPage({ params }: Props) {
               <Link href={lesson.tool.href} className="btn-secondary">{lesson.tool.label}</Link>
             )}
           </Section>
+
+          <Section index={4}>
+            <LessonQuiz questions={quizzes[lesson.slug]} />
+          </Section>
+
+          <LessonDone slug={lesson.slug} />
         </div>
 
         <nav

@@ -1,6 +1,7 @@
 // components/LessonCard.tsx
-// Dars kartasi: bosh sahifa va /darslar ro'yxatida ishlatiladi.
+// Dars kartasi: bosh sahifa va /darslar ro‘yxatida ishlatiladi.
 import Link from "next/link";
+import { LessonDoneBadge } from "@/components/LessonDoneBadge";
 import type { Lesson } from "@/lib/lessons";
 
 export function LessonCard({ lesson, order }: { lesson: Lesson; order: number }) {
@@ -14,6 +15,7 @@ export function LessonCard({ lesson, order }: { lesson: Lesson; order: number })
       <div>
         <h3 className="text-lg font-bold text-neon">{lesson.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink">{lesson.summary}</p>
+        <LessonDoneBadge slug={lesson.slug} />
       </div>
     </Link>
   );

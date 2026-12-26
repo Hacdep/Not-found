@@ -1,7 +1,8 @@
 // next.config.ts
 import type { NextConfig } from "next";
 
-// Serverda ishlaydigan kod yo'q: build paytida barcha sahifalar statik HTML bo'ladi.
+// Build paytida barcha sahifalar statik HTML bo'ladi. Serverda faqat app/api/sandbox ishlaydi,
+// u ham SANDBOX_ENABLED=1 bo'lganda.
 const nextConfig: NextConfig = {};
 
 export default nextConfig;

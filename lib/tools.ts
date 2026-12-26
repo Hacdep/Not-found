@@ -1,6 +1,8 @@
 // lib/tools.ts
 // Toollar katalogining barcha ma'lumoti. /toollar va /toollar/[slug] sahifalari
 // faqat shu fayldan o'qiydi: yangi tool uchun securityTools'ga yozuv qo'shish kifoya.
+import type { CommandPart } from "./explain.ts";
+import type { SandboxToolId } from "./sandbox/shared.ts";
 
 export type ToolCategory = "recon" | "web" | "password" | "network" | "framework";
 export type OsName = "mac" | "windows" | "linux";
@@ -59,6 +61,15 @@ export type SecurityTool = {
     command?: string;
     output?: string[];
     explanation: string[];
+  };
+  /** O'z faylini server sandboxida sinash (lib/sandbox). Hozircha faqat Wireshark'da bor. */
+  sandbox?: {
+    tool: SandboxToolId;
+    intro: string[];
+    explanation: string[];
+    /** Server bajaradigan buyruq, fayl nomi o'quvchi uchun tushunarli qilib yozilgan */
+    command: string;
+    parts: CommandPart[];
   };
   /** Qonuniy mashq */
   practice: { label: string; url: string; text: string }[];
@@ -910,6 +921,25 @@ export const securityTools: SecurityTool[] = [
         "Echo (ping) reply: “ha, shu yerdaman” degan javob. Har bir so‘rovga bitta javob bo‘lishi kerak.",
         "Paketni bossangiz, pastda uning qatlamlari ochiladi: IP qismida manzillar, ICMP qismida xabar turi.",
         "icmp filtri paketlarni o‘chirmaydi, faqat qolganini vaqtincha yashiradi.",
+      ],
+    },
+    sandbox: {
+      tool: "tshark",
+      intro: [
+        "Birinchi qadamda ushlagan ping’ingizni File > Save As orqali saqlang va shu yerga yuklang. Faylni serverdagi tshark o‘qiydi, bu Wireshark’ning terminal varianti. U internetdan uzilgan alohida muhitda (konteynerda) ishlaydi va faqat shu faylni ko‘radi.",
+        "Trafik ichida parol va shaxsiy ma’lumot bo‘lishi mumkin, shuning uchun faqat o‘zingiz yozib olgan faylni yoki quyidagi mashq bo‘limidagi namunani yuklang.",
+      ],
+      explanation: [
+        "Har bir qator bitta paket: tartib raqami, vaqti (soniya), kimdan va kimga ketgani, protokoli, hajmi va qisqacha mazmuni.",
+        "Eng pastda protokollar daraxti turadi: frames paketlar soni, bytes ularning hajmi.",
+        "http ko‘rinsa, sahifa shifrlanmasdan ochilgan. Himoyalangan saytda uning o‘rnida tls bo‘ladi.",
+      ],
+      command: "tshark -n -r fayl.pcap -c 500 -z io,phs",
+      parts: [
+        { part: "tshark -n", meaning: "Manzil va portlarni nomga aylantirmaydi, raqam holida ko‘rsatadi." },
+        { part: "-r fayl.pcap", meaning: "Tarmoqni tinglamaydi, tayyor faylni o‘qiydi." },
+        { part: "-c 500", meaning: "Faqat dastlabki 500 ta paketni oladi." },
+        { part: "-z io,phs", meaning: "Oxirida protokollar daraxtini chiqaradi." },
       ],
     },
     practice: [

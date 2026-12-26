@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"lib/**/*.test.ts\""
+    "test": "node --test \"lib/**/*.test.ts\"",
+    "sandbox:build": "docker build -t pentest-toolkit/tshark:1 docker/tshark"
   },
   "dependencies": {
     "next": "^16.5.3",

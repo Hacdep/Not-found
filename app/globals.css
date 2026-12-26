@@ -45,6 +45,22 @@
   .btn-secondary {
     @apply inline-block rounded-md border border-neon/50 px-5 py-3 text-neon transition-colors hover:border-neon hover:bg-neon/10;
   }
+  /* Jarayon chizig'i: foizi ma'lum bo'lsa to'lib boradi, noma'lum bo'lsa miltillab turadi */
+  .progress {
+    @apply block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-neon/15;
+  }
+  .progress::-webkit-progress-bar {
+    @apply bg-transparent;
+  }
+  .progress::-webkit-progress-value {
+    @apply bg-neon;
+  }
+  .progress::-moz-progress-bar {
+    @apply bg-neon;
+  }
+  .progress:indeterminate {
+    @apply animate-pulse bg-neon/70;
+  }
   .link {
     @apply text-info underline decoration-info/40 underline-offset-4 hover:decoration-info;
   }

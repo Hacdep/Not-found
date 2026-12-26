@@ -6,9 +6,11 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { OsTabs } from "@/components/OsTabs";
+import { SandboxRunner } from "@/components/SandboxRunner";
 import { Terminal } from "@/components/Terminal";
 import { ToolIcon } from "@/components/ToolIcon";
 import { explainCommand } from "@/lib/explain";
+import { isSandboxEnabled } from "@/lib/sandbox/config";
 import { type SecurityTool, getCategory, getSecurityTool, securityTools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,6 +30,7 @@ const SECTIONS = {
   qachon: "Qachon ishlatiladi?",
   ornatish: "O‘rnatish va ishga tushirish",
   "birinchi-qadam": "Birinchi qadam",
+  sinov: "Faylingizda sinab ko‘ring",
   mashq: "Qonuniy mashq",
   hujjat: "Rasmiy hujjat",
 } as const;
@@ -100,13 +103,16 @@ export default async function SecurityToolPage({ params }: Props) {
   if (!tool) notFound();
 
   const { firstStep } = tool;
+  // Konteyner Vercel'da ishlamaydi, shuning uchun bo'lim faqat sandbox yoqilgan serverda chiqadi.
+  const sandbox = isSandboxEnabled() ? tool.sandbox : undefined;
+  const sections = Object.entries(SECTIONS).filter(([id]) => id !== "sinov" || sandbox);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-x-16 px-5 pt-12 sm:pt-16 lg:grid-cols-[13rem_minmax(0,70ch)]">
       <aside className="hidden lg:block">
         <nav aria-label="Sahifa bo‘limlari" className="sticky top-24 text-sm">
           <ul className="space-y-1 border-l border-neon/25">
-            {Object.entries(SECTIONS).map(([id, title]) => (
+            {sections.map(([id, title]) => (
               <li key={id}>
                 <a href={`#${id}`} className="block py-1.5 pl-4 text-muted transition-colors hover:text-neon">
                   {title}
@@ -182,6 +188,17 @@ export default async function SecurityToolPage({ params }: Props) {
             <h3 className="pt-2 text-lg font-bold">Natijani o‘qiymiz</h3>
             <Bullets items={firstStep.explanation} />
           </Section>
+
+          {sandbox && (
+            <Section id="sinov">
+              {sandbox.intro.map((text) => <p key={text}>{text}</p>)}
+              <SandboxRunner tool={sandbox.tool} />
+              <h3 className="pt-2 text-lg font-bold">Natijani o‘qiymiz</h3>
+              <Bullets items={sandbox.explanation} />
+              <h3 className="pt-2 text-lg font-bold">Server bajaradigan buyruq</h3>
+              <CodeBlock command={sandbox.command} parts={sandbox.parts} />
+            </Section>
+          )}
 
           <Section id="mashq">
             <ul className="space-y-5">
